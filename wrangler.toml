@@ -1,0 +1,9 @@
+name = "campus-confession-wall"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "."
+
+# 部署前请将 database_id 替换为你在 Cloudflare D1 创建数据库后获得的 ID
+[[d1_databases]]
+binding = "DB"
+database_name = "campus-wall-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="zine">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星海表白墙 · Campus Confession Wall</title>
+  <meta name="description" content="大学教学楼下的多巴胺手账表白墙：心动表白、寻人捞人、校园日常。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <!-- 方案一专属：晚霞弥散背景光晕 -->
+  <div class="ambient-aura" aria-hidden="true">
+    <div class="aura-orb aura-orb-1"></div>
+    <div class="aura-orb aura-orb-2"></div>
+    <div class="aura-orb aura-orb-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- 顶部导航栏 -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#" class="brand-group" id="brandHomeBtn" aria-label="返回表白墙顶部">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">
+              星海表白墙
+              <span class="brand-issue">ZINE #2026</span>
+            </span>
+            <span class="brand-subtitle">Campus Confession Wall · 匿名情感公告栏</span>
+          </div>
+        </a>
+
+        <!-- 搜索框 -->
+        <div class="header-search" role="search">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            type="text"
+            id="searchInput"
+            class="input-field"
+            placeholder="搜编号 #1046、图书馆、关键词或标签..."
+            autocomplete="off"
+          />
+          <button type="button" id="searchClearBtn" class="search-clear" aria-label="清空搜索">✕</button>
+        </div>
+
+        <!-- 主题切换 + 发布按钮 -->
+        <div class="header-actions">
+          <div class="theme-switcher" role="group" aria-label="切换视觉主题">
+            <button type="button" class="theme-btn active" data-set-theme="zine" title="方案二：多巴胺手账拼贴（主视觉）">
+              <span class="theme-dot" style="background:#FFD166; border:1.5px solid #1E1E24;"></span>
+              <span class="theme-label">手账风</span>
+            </button>
+            <button type="button" class="theme-btn" data-set-theme="sunset" title="方案一：落日玻璃拟态">
+              <span class="theme-dot" style="background:linear-gradient(135deg,#FF5C8A,#FF8A65);"></span>
+              <span class="theme-label">落日玻璃</span>
+            </button>
+            <button type="button" class="theme-btn" data-set-theme="aurora" title="方案三：星夜极光暗色">
+              <span class="theme-dot" style="background:linear-gradient(135deg,#7C5CFF,#FF4F8B);"></span>
+              <span class="theme-label">星夜极光</span>
+            </button>
+          </div>
+
+          <button type="button" class="btn btn-primary header-compose-btn" id="openComposeBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            贴一张纸条
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 公告栏头部看板 -->
+    <section class="bulletin-hero">
+      <div class="container">
+        <div class="hero-board">
+          <div class="hero-tape" aria-hidden="true"></div>
+          <div class="hero-copy">
+            <div class="hero-eyebrow">
+              <span class="live-pulse" aria-hidden="true"></span>
+              <span id="syncStatusText">CAMPUS BULLETIN · 正在连接实时墙...</span>
+            </div>
+            <h1 class="hero-title">
+              把没敢当面说的话，贴在<span class="highlight-underline">教学楼下的公告栏</span>
+            </h1>
+            <p class="hero-desc">
+              无论是图书馆四楼的惊鸿一瞥、操场晚霞里的并肩散步，还是校园里的温暖日常——选一张彩色便利贴，匿名投递给全校。
+            </p>
+          </div>
+
+          <div class="hero-stats" aria-label="表白墙实时数据">
+            <div class="stat-stamp">
+              <div class="stat-num" id="statTotalPosts">0</div>
+              <div class="stat-label">墙上纸条</div>
+            </div>
+            <div class="stat-stamp">
+              <div class="stat-num" id="statTotalLikes">0</div>
+              <div class="stat-label">累计心动</div>
+            </div>
+            <div class="stat-stamp">
+              <div class="stat-num" id="statTotalComments">0</div>
+              <div class="stat-label">校园热评</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分类贴纸筛选 + 排序条 -->
+    <section class="container">
+      <div class="controls-bar">
+        <div class="category-pills" id="categoryPills" role="tablist" aria-label="按内容分类筛选">
+          <!-- 由 JS 动态渲染 -->
+        </div>
+
+        <div class="sort-group" role="group" aria-label="排序与筛选">
+          <button type="button" class="sort-btn active" data-sort="newest">最新</button>
+          <button type="button" class="sort-btn" data-sort="hot">最热心动</button>
+          <button type="button" class="sort-btn" data-sort="saved" id="savedFilterBtn">
+            ★ 我的收藏
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 瀑布流纸条主墙 -->
+    <main class="wall-section">
+      <div class="container">
+        <div class="wall-grid" id="wallGrid" aria-live="polite">
+          <!-- 卡片由 JS 渲染 -->
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-emoji">📝</div>
+          <h2 class="empty-title">这一角公告栏暂时空空的</h2>
+          <p class="empty-desc">换个关键词或分类看看，或者亲自贴上第一张彩色纸条！</p>
+          <button type="button" class="btn btn-primary" id="emptyComposeBtn">贴一张新纸条</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>星海表白墙 · 遵循《3-01 设计风格指南》多巴胺手账拼贴规范打造</span>
+        <span>匿名投稿 · 友善互动 · 禁止泄露个人隐私</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 移动端悬浮发帖按钮 -->
+  <button type="button" class="btn btn-primary fab-compose" id="fabComposeBtn" aria-label="贴一张纸条">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+      <line x1="12" y1="5" x2="12" y2="19"></line>
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+    贴纸条
+  </button>
+
+  <!-- ========================================================================
+       弹窗 1：发布新纸条 (Compose Modal)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="publishModal" role="dialog" aria-modal="true" aria-labelledby="publishModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="publishModalTitle">✨ 贴一张新纸条</h2>
+        <button type="button" class="modal-close" data-close-modal="publishModal" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="publishForm">
+          <!-- 分类选择 -->
+          <div class="form-group">
+            <label class="form-label">
+              选择贴纸分类
+              <span class="form-hint">不同情绪对应专属多巴胺色相</span>
+            </label>
+            <div class="cat-select-grid" id="publishCatGrid">
+              <!-- JS 渲染 -->
+            </div>
+          </div>
+
+          <!-- 标题 -->
+          <div class="form-group">
+            <label class="form-label" for="postTitle">纸条小标题 <span class="form-hint">选填，让纸条更抓眼</span></label>
+            <input type="text" id="postTitle" class="input-field" maxlength="32" placeholder="一句话概括你的心动、捞人或日常..." />
+          </div>
+
+          <!-- 正文 -->
+          <div class="form-group">
+            <label class="form-label" for="postBody">
+              想说的话 *
+              <span class="form-hint"><span id="charCount">0</span> / 300</span>
+            </label>
+            <textarea
+              id="postBody"
+              class="textarea-field"
+              rows="5"
+              maxlength="300"
+              required
+              placeholder="写下你的暗恋心事、寻人特征或校园日常瞬间..."
+            ></textarea>
+            <div class="quick-tags" id="quickTagsWrap">
+              <!-- 快捷话题标签 -->
+            </div>
+          </div>
+
+          <!-- 署名与手账装饰选项 -->
+          <div class="toggle-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="postAnonymous" checked />
+              开启完全匿名（随机生成校园代号）
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="postWashi" checked />
+              贴上和纸胶带装饰
+            </label>
+          </div>
+
+          <div class="form-group" id="customAuthorGroup" hidden>
+            <label class="form-label" for="postAuthor">自定义署名</label>
+            <input type="text" id="postAuthor" class="input-field" maxlength="16" placeholder="输入你的昵称，如：计算机系小陈" />
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-modal="publishModal">先收起来</button>
+            <button type="submit" class="btn btn-primary">贴上表白墙</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       弹窗 2：纸条详情与热评区 (Detail & Comments Modal)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="detailModalTitle">纸条详情</h2>
+        <button type="button" class="modal-close" data-close-modal="detailModal" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="modal-body" id="detailModalBody">
+        <!-- JS 动态渲染 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       弹窗 3：截图分享卡片预览 (Share Poster Modal)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="posterModal" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle">
+    <div class="modal-dialog" style="max-width: 480px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="posterModalTitle">📸 分享手账卡片</h2>
+        <button type="button" class="modal-close" data-close-modal="posterModal" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="poster-preview-wrap">
+          <div class="poster-canvas-frame">
+            <canvas id="posterCanvas" width="760" height="960"></canvas>
+          </div>
+          <div class="poster-actions">
+            <button type="button" class="btn btn-primary" id="downloadPosterBtn">下载高清分享图</button>
+            <button type="button" class="btn btn-secondary btn-yellow" id="copyPostTextBtn">复制纸条文案</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示容器 -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
